@@ -1,6 +1,7 @@
 import * as React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link as RouterLink } from 'react-router-dom';
 import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
 import { useCountStore } from 'shared/stores/count';
 import useFilms from 'shared/queries/useFilms';
 import NavBar from './components/NavBar/NavBar';
@@ -10,7 +11,7 @@ import Root from './pages/Root/Root';
  * if safe import is needed (in case of remote bundle loading fails)
  * consider using FederatedBoundary https://github.com/module-federation/universe/tree/main/packages/utilities#react-utilities
  */
-const App1 = React.lazy(() => import('app1/App1'));
+const AuthApp = React.lazy(() => import('auth/App'));
 const App2 = React.lazy(() => import('app2/App2'));
 
 const App: React.FC = () => {
@@ -49,12 +50,17 @@ const App: React.FC = () => {
           </p>
         </div>
         <NavBar />
+        <div style={{ margin: '16px 0' }}>
+          <Button variant="contained" component={RouterLink} to="/auth">
+            Login (Auth MFE)
+          </Button>
+        </div>
         <Routes>
           <Route
-            path="app-1/*"
+            path="auth/*"
             element={
               <React.Suspense fallback={'Loading'}>
-                <App1 />
+                <AuthApp />
               </React.Suspense>
             }
           />

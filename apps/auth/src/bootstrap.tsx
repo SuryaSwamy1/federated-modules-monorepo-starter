@@ -5,7 +5,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import queryClient from 'shared/queries/client';
 import Global from 'shared/styles/Global';
 import muiTheme from 'shared/styles/muiTheme';
-import App1 from './App1';
+import App from './App';
 
 const container = document.getElementById('app');
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -16,7 +16,7 @@ root.render(
     <ThemeProvider theme={muiTheme}>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <App1 />
+          <App />
         </BrowserRouter>
       </QueryClientProvider>
     </ThemeProvider>

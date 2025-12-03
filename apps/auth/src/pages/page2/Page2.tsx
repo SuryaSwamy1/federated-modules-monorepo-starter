@@ -6,7 +6,7 @@ import SomeForm from 'shared/components/SomeForm';
 
 const Page1: React.FC = () => (
   <div>
-    <h2>This is page 2 of app1</h2>
+    <h2>This is page 2 of auth</h2>
     <p>This page has a button and a meme image</p>
     <Button>This is great meme</Button>
     <MemeImage />

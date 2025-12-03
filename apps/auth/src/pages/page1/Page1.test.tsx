@@ -13,6 +13,6 @@ describe('<Page1 />', () => {
         </MemoryRouter>
       </QueryClientProvider>
     );
-    expect(getByText('This is page 1 of app1')).toBeTruthy();
+    expect(getByText('This is page 1 of auth')).toBeTruthy();
   });
 });

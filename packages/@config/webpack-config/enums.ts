@@ -1,6 +1,6 @@
 export enum Apps {
   shared,
-  app1,
+  auth,
   app2,
   main,
 }

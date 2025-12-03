@@ -22,6 +22,7 @@ const getDevCommonConfig = ({ port }: { port: number }): webpack.Configuration =
     plugins: [
       new webpack.EnvironmentPlugin({
         API_BASE_URL: 'https://swapi.dev',
+        AUTH_API_BASE_URL: 'http://localhost:4005',
       }),
     ],
   });

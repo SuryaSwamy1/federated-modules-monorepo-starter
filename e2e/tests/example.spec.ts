@@ -7,9 +7,9 @@ test('has title', async ({ page }) => {
   await expect(page).toHaveTitle(/Root/);
 });
 
-test('should load tab with App1', async ({ page }) => {
-  await page.goto('/app-1');
+test('should load Auth microfrontend', async ({ page }) => {
+  await page.goto('/auth');
 
   // Expects the page to have text
-  await expect(page.locator('text=This is the very beginning of app1')).toBeVisible();
+  await expect(page.locator('text=Auth microfrontend')).toBeVisible();
 });

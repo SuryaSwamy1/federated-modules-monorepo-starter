@@ -27,7 +27,8 @@
     },
     "format": {},
     "test": {
-      "dependsOn": ["^test"]
+      "dependsOn": ["^test"],
+      "outputs": []
     },
     "test:ci": {
       "dependsOn": ["^test:ci"],

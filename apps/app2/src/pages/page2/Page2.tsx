@@ -38,7 +38,7 @@ const Page1: React.FC = () => {
           </Item>
         </Grid>
       </Grid>
-      <p>Also Films (same as app1):</p>
+      <p>Also Films (same as auth):</p>
       {status === 'loading' ? <p>Loading...</p> : ''}
       {status === 'error' ? <p>Error</p> : ''}
       {status === 'success' && data

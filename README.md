@@ -2,6 +2,33 @@
 
 Starter to bootstrap a web application, composite of React microfrontends and shared components with the help of Module Federation.
 
+## Quick Start
+
+1. **Prerequisites**: Install Node.js 16+ and pnpm 7.25.0+
+   ```bash
+   npm install -g pnpm
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   cd federated-modules-monorepo-starter
+   pnpm install
+   ```
+
+3. **Start development**:
+   ```bash
+   pnpm dev
+   ```
+
+   This will start all apps simultaneously:
+   - **Main app** (host): `http://localhost:3000`
+   - **Shared package**: `http://localhost:3001`
+   - **Auth** (micro frontend): `http://localhost:3002`
+   - **App2** (micro frontend): `http://localhost:3003`
+   - **Auth backend** (root `backend/auth-backend`): `http://localhost:4005` (JWT demo API)
+
+   The main app at port 3000 will automatically load and compose the micro frontends.
+
 ## Installation
 
 1. Install Node 16 or later
@@ -13,7 +40,38 @@ Starter to bootstrap a web application, composite of React microfrontends and sh
 
 ### Develop
 
-`pnpm dev` - to start development. This will the whole app up & running. You can also run each sub-app independently by running the command inside them
+`pnpm dev` - to start development. This will start the whole app up & running. All apps will be available at their respective ports:
+
+- Main app (host): `http://localhost:3000`
+- Shared package: `http://localhost:3001`
+- Auth: `http://localhost:3002`
+- App2: `http://localhost:3003`
+- Auth backend: `http://localhost:4005`
+
+You can also run each sub-app independently by navigating to their directories and running `pnpm dev`:
+
+```bash
+# Main app
+cd apps/main
+pnpm dev
+
+# Auth
+cd apps/auth
+pnpm dev
+
+# App2
+cd apps/app2
+pnpm dev
+
+# Shared package
+cd packages/shared
+pnpm dev
+
+# Auth backend (separate folder, not part of pnpm workspaces)
+cd backend/auth-backend
+pnpm install
+pnpm dev
+```
 
 ### Build
 
@@ -22,6 +80,13 @@ Starter to bootstrap a web application, composite of React microfrontends and sh
 ### Local serve
 
 `pnpm serve:local` - this command simulates real server, so that we receive setup similar if we deploy our dists (all compiled JS/html) on some static hosting (e.g. S3). This command utilizes `build:local` (to provide prod's `dist`, only difference is `remotes` config in webpack). Then, we serve the static files via `serve`.
+
+This will:
+1. Build all apps with production config
+2. Serve remotes on port 3333
+3. Serve main app on port 80
+
+Access the app at: `http://localhost/`
 
 ### Testing
 
@@ -69,11 +134,11 @@ The app in general (and each separate sub-app in particular) are built on top of
 
 ## Apps and Packages
 
-- `apps/app1`: Example of some React MFE app
-- `apps/app2`: Another example of some React MFE app, which has some shared components with app1
-- `apps/main`: Container React app, which places and orchestrates React MFEs (app1 and app2)
-- `packages/components`: package with shared components (buttons, fields, etc.), which are used by the apps
-- `packages/@config`: package with shared configs for the used tools (ts, eslint, webpack, babel, etc.)
+- `apps/main`: Container React app (host), which places and orchestrates React MFEs (auth and app2) - **Port 3000**
+- `apps/auth`: Auth React MFE app - **Port 3002**
+- `apps/app2`: Another example of some React MFE app, which has some shared components with auth - **Port 3003**
+- `packages/shared`: Package with shared components (buttons, fields, etc.), utilities, stores, and queries - **Port 3001**
+- `packages/@config`: Package with shared configs for the used tools (ts, eslint, webpack, babel, etc.)
 - `e2e`: Standalone application for e2e testing of the whole app. Powered by Playwright
 - `infra`: CDK application to provide AWS infrastructure-as-code for the app.
 
@@ -107,3 +172,11 @@ Why particularly this tech stack? This is a brief overview/recap why this or tha
 18. AWS CDK - [Disclaimer: this is very opinionated section] the most advanced IaC solution for AWS. The main alternative - [Terraform](https://developer.hashicorp.com/terraform/docs) - has some advantages over CDK: it is cloud-agnostic and therefore is definitely a way to go if you want to do multi-cloud and just want to avoid vendor-lock. But, in our case, we completely commit to AWS and realize it. We are planning to deal with AWS only, and taking this constraint into account, CDK seems a better fit - it allows doing IaC in first-class programming language (in our case - TypeScript), while Terraform incorporates its own syntax - HCL, which is less flexible, and actually more competes with CloudFormation, rather than with CDK. TFCDK - CDK from Terraform world - is still not production-ready, though it actually can be considered as alternative in future. CDK just fills more natural to developers, where CDK app is actually kinda TS app. It is very subjective choice and there is no really a right answer, and a discussion between CDK vs Terraform and other tools (Pulumi, etc.) can take a lot of time and letters to type, so we just commit to CDK and build IaC with it.
 
 **Note on Storybook**: as project grows and becomes bigger, there will be need to document, demo and test its design system. It's worth take a look at [Storybook](https://storybook.js.org/) as a tool for this - it is quite a complex tool, have lots of addons and can be personalized per project's needs. It is not include in the starter, though may make sense for the project at bigger scale. It can be easily added as standalone app, which imports other components (from shared, etc.) and demos them.
+
+## Troubleshooting
+
+- **Ports already in use**: If ports 3000-3003 are already in use, modify the port configuration in `packages/@config/webpack-config/module-federation.ts`
+- **Dependencies not installing**: Ensure you're using pnpm 7.25.0+ and Node.js 16+. Run `pnpm install` from the project root
+- **Module federation errors**: Make sure all apps are running when accessing the main app. The main app depends on the shared package and micro frontends being available
+- **Build failures**: Check Node.js version with `node --version` (should be >= 16). Clear node_modules and reinstall: `pnpm clean && pnpm install`
+- **Windows-specific issues**: If you encounter path-related issues on Windows, ensure you're using a shell that supports the commands (PowerShell, Git Bash, or WSL)

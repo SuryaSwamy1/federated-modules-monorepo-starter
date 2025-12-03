@@ -14,12 +14,12 @@ const appsModuleFederationConfig: AppsModuleFederationConfig = {
     remotes: {
       dev: {
         shared: 'shared@http://localhost:3001/remoteEntry.js',
-        app1: 'app1@http://localhost:3002/remoteEntry.js',
+        auth: 'auth@http://localhost:3002/remoteEntry.js',
         app2: 'app2@http://localhost:3003/remoteEntry.js',
       },
       prod: {
         shared: `shared@${hostBaseUrl}packages/shared/dist/remoteEntry.js`,
-        app1: `app1@${hostBaseUrl}apps/app1/dist/remoteEntry.js`,
+        auth: `auth@${hostBaseUrl}apps/auth/dist/remoteEntry.js`,
         app2: `app2@${hostBaseUrl}apps/app2/dist/remoteEntry.js`,
       },
     },
@@ -45,14 +45,14 @@ const appsModuleFederationConfig: AppsModuleFederationConfig = {
       },
     },
   },
-  [Apps.app1]: {
+  [Apps.auth]: {
     devPort: 3002,
     analyzerPort: 4002,
     baseConfig: {
-      name: 'app1',
+      name: 'auth',
       filename: 'remoteEntry.js',
       exposes: {
-        './App1': './src/App1',
+        './App': './src/App',
       },
     },
     remotes: {

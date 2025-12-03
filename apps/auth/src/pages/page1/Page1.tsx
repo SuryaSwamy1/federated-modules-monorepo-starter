@@ -11,10 +11,10 @@ const Page1: React.FC = () => {
   const { data, status } = useFilms();
   return (
     <div>
-      <h2>This is page 1 of app1</h2>
+      <h2>This is page 1 of auth</h2>
       <p>This page has a text input and 2 buttons</p>
-      <Button onClick={increment}>Button on app1 page1 - increment</Button>
-      <Button onClick={decrement}>Button on app1 page1 - decrement</Button>
+      <Button onClick={increment}>Button on auth page1 - increment</Button>
+      <Button onClick={decrement}>Button on auth page1 - decrement</Button>
       <p>Also Films:</p>
       {status === 'loading' ? <p>Loading...</p> : ''}
       {status === 'error' ? <p>Error</p> : ''}
@@ -32,7 +32,7 @@ const Page1: React.FC = () => {
             );
           })
         : ''}
-      <InputWithLabel label="App1 page1 label" />
+      <InputWithLabel label="Auth page1 label" />
       <p>
         Go to <Link to="../page-2">page-2</Link>
       </p>
