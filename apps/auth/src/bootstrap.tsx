@@ -10,12 +10,15 @@ import App from './App';
 const container = document.getElementById('app');
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(container!);
+
+const inferredBasename = window.location.pathname.startsWith('/auth') ? '/auth' : '/';
+
 root.render(
   <>
     <Global />
     <ThemeProvider theme={muiTheme}>
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
+        <BrowserRouter basename={inferredBasename}>
           <App />
         </BrowserRouter>
       </QueryClientProvider>

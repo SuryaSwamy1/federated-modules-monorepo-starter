@@ -10,13 +10,13 @@ const App2: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>App2 title</title>
+        <title>Landing</title>
       </Helmet>
       <div>
         <div>
-          <h1>This is the very beginning of app2</h1>
-          <p>And some button below (from shared):</p>
-          <Button>Shared Button app2 root</Button>
+          <h1>Landing page</h1>
+          <p>Welcome to the landing experience.</p>
+          <Button>Shared Button - Landing</Button>
         </div>
         <Divider sx={{ marginTop: 2, marginBottom: 2 }} />
         <Routes>

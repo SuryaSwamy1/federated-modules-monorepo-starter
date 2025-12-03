@@ -24,7 +24,7 @@ Starter to bootstrap a web application, composite of React microfrontends and sh
    - **Main app** (host): `http://localhost:3000`
    - **Shared package**: `http://localhost:3001`
    - **Auth** (micro frontend): `http://localhost:3002`
-   - **App2** (micro frontend): `http://localhost:3003`
+   - **Landing** (micro frontend): `http://localhost:3003`
    - **Auth backend** (root `backend/auth-backend`): `http://localhost:4005` (JWT demo API)
 
    The main app at port 3000 will automatically load and compose the micro frontends.
@@ -45,7 +45,7 @@ Starter to bootstrap a web application, composite of React microfrontends and sh
 - Main app (host): `http://localhost:3000`
 - Shared package: `http://localhost:3001`
 - Auth: `http://localhost:3002`
-- App2: `http://localhost:3003`
+- Landing: `http://localhost:3003`
 - Auth backend: `http://localhost:4005`
 
 You can also run each sub-app independently by navigating to their directories and running `pnpm dev`:
@@ -59,7 +59,7 @@ pnpm dev
 cd apps/auth
 pnpm dev
 
-# App2
+# Landing
 cd apps/app2
 pnpm dev
 
@@ -134,9 +134,9 @@ The app in general (and each separate sub-app in particular) are built on top of
 
 ## Apps and Packages
 
-- `apps/main`: Container React app (host), which places and orchestrates React MFEs (auth and app2) - **Port 3000**
+- `apps/main`: Container React app (host), which places and orchestrates React MFEs (auth and landing) - **Port 3000**
 - `apps/auth`: Auth React MFE app - **Port 3002**
-- `apps/app2`: Another example of some React MFE app, which has some shared components with auth - **Port 3003**
+- `apps/app2`: Landing React MFE app - **Port 3003**
 - `packages/shared`: Package with shared components (buttons, fields, etc.), utilities, stores, and queries - **Port 3001**
 - `packages/@config`: Package with shared configs for the used tools (ts, eslint, webpack, babel, etc.)
 - `e2e`: Standalone application for e2e testing of the whole app. Powered by Playwright

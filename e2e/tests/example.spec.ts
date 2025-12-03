@@ -11,5 +11,5 @@ test('should load Auth microfrontend', async ({ page }) => {
   await page.goto('/auth');
 
   // Expects the page to have text
-  await expect(page.locator('text=Auth microfrontend')).toBeVisible();
+  await expect(page.locator('text=Welcome back')).toBeVisible();
 });

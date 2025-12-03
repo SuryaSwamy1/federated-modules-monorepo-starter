@@ -12,7 +12,7 @@ import Root from './pages/Root/Root';
  * consider using FederatedBoundary https://github.com/module-federation/universe/tree/main/packages/utilities#react-utilities
  */
 const AuthApp = React.lazy(() => import('auth/App'));
-const App2 = React.lazy(() => import('app2/App2'));
+const LandingApp = React.lazy(() => import('app2/App2'));
 
 const App: React.FC = () => {
   const { count } = useCountStore();
@@ -65,10 +65,18 @@ const App: React.FC = () => {
             }
           />
           <Route
+            path="landing/*"
+            element={
+              <React.Suspense fallback={'Loading'}>
+                <LandingApp />
+              </React.Suspense>
+            }
+          />
+          <Route
             path="app-2/*"
             element={
               <React.Suspense fallback={'Loading'}>
-                <App2 />
+                <LandingApp />
               </React.Suspense>
             }
           />

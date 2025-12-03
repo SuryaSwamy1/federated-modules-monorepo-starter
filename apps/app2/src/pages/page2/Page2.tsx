@@ -20,7 +20,7 @@ const Page1: React.FC = () => {
   const { data, status } = useFilms();
   return (
     <div>
-      <h2>This is page 2 of app2</h2>
+      <h2>Landing page - gallery</h2>
       <p>This page has a button and 2 meme images!! (one is imported from shared)</p>
       <Button onClick={increment}>Wow! Great memes! - increment</Button>
       <Button onClick={decrement}>No! Bad memes! - decrement</Button>
@@ -57,7 +57,7 @@ const Page1: React.FC = () => {
         : ''}
 
       <p>
-        Go to <Link to="../page-1">page-1</Link>
+        Go to <Link to="../page-1">section 1</Link>
       </p>
     </div>
   );

@@ -10,6 +10,6 @@ describe('<Page1 />', () => {
         <Page1 />
       </MemoryRouter>
     );
-    expect(getByText('This is page 1 of app2')).toBeTruthy();
+    expect(getByText('Landing page - section 1')).toBeTruthy();
   });
 });

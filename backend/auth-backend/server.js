@@ -12,6 +12,10 @@ const tokenTtl = process.env.JWT_TTL || '1h';
 app.use(cors());
 app.use(express.json());
 
+const users = new Map([
+  ['demo@example.com', { email: 'demo@example.com', username: 'demo', password: 'password123' }],
+]);
+
 const issueToken = (payload) =>
   jwt.sign(payload, jwtSecret, {
     expiresIn: tokenTtl,
@@ -43,20 +47,27 @@ app.post('/api/auth/login', (req, res) => {
     return res.status(400).send('Email and password are required');
   }
 
-  // Demo validation: accept one hard-coded user
-  const isValid = email === 'demo@example.com' && password === 'password123';
+  const user = users.get(email);
+  const isValid = user && user.password === password;
   if (!isValid) {
     return res.status(401).send('Invalid credentials');
   }
 
-  const user = {
-    email,
-    name: 'Demo User',
-    role: 'user',
-  };
-
-  const token = issueToken({ sub: email, ...user });
+  const token = issueToken({ sub: email, email, username: user.username });
   return res.json({ token, user });
+});
+
+app.post('/api/auth/signup', (req, res) => {
+  const { email, password, username } = req.body || {};
+  if (!email || !password || !username) {
+    return res.status(400).send('Email, username, and password are required');
+  }
+  if (users.has(email)) {
+    return res.status(409).send('User already exists');
+  }
+  users.set(email, { email, username, password });
+  const token = issueToken({ sub: email, email, username });
+  return res.json({ token, user: { email, username } });
 });
 
 app.get('/api/auth/profile', authMiddleware, (req, res) => {

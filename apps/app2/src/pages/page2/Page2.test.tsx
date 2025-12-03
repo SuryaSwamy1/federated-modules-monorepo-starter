@@ -14,6 +14,6 @@ describe('<Page2 />', () => {
         </MemoryRouter>
       </QueryClientProvider>
     );
-    expect(getByText('This is page 2 of app2')).toBeTruthy();
+    expect(getByText('Landing page - gallery')).toBeTruthy();
   });
 });

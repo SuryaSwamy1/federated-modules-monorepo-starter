@@ -25,14 +25,15 @@ function MyTabs() {
   // This means that if you have nested routes like:
   // users, users/new, users/edit.
   // Then the order should be ['users/add', 'users/edit', 'users'].
-  const routeMatch = useRouteMatch(['/auth/*', '/app-2/*', '/']);
-  const currentTab = routeMatch?.pattern?.path;
+  const routeMatch = useRouteMatch(['/auth/*', '/landing/*', '/app-2/*', '/']);
+  const currentTab =
+    routeMatch?.pattern?.path === '/app-2/*' ? '/landing/*' : routeMatch?.pattern?.path;
 
   return (
     <Tabs value={currentTab}>
       <Tab label="Root" value="/" to="/" component={Link} />
       <Tab label="Auth" value="/auth/*" to="/auth" component={Link} />
-      <Tab label="App 2" value="/app-2/*" to="/app-2" component={Link} />
+      <Tab label="Landing" value="/landing/*" to="/landing" component={Link} />
     </Tabs>
   );
 }
